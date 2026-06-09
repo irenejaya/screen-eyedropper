@@ -1,0 +1,41 @@
+{
+  "name": "screen-eyedropper",
+  "version": "1.0.0",
+  "description": "Screen color eyedropper – pick any pixel color from your screen",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable --x64"
+  },
+  "keywords": ["eyedropper", "color-picker", "windows"],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.screen-eyedropper.app",
+    "productName": "Screen Eyedropper",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis",     "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true
+    },
+    "files": [
+      "main.js",
+      "overlay.html",
+      "overlay.js",
+      "package.json"
+    ]
+  }
+}
